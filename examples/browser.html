@@ -1,0 +1,48 @@
+<!doctype html>
+<!-- npm run build && npx serve . , затем открыть /examples/browser.html. Сборщик не нужен.
+     На своей странице импорт с CDN:
+     https://cdn.jsdelivr.net/npm/amount-in-words-ru/dist/index.js -->
+<html lang="ru">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Сумма прописью</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
+  </style>
+  <h1>Сумма прописью</h1>
+  <p>
+    <label>Сумма: <input id="value" value="1234,56" inputmode="decimal" /></label>
+    <label>Валюта: <select id="currency"></select></label>
+  </p>
+  <p id="words" role="status"></p>
+  <p id="contract"></p>
+  <p id="vat"></p>
+  <script type="module">
+    import {
+      AmountError,
+      CURRENCIES,
+      amountInWords,
+      amountWithVat,
+      contractAmount,
+    } from "../dist/index.js";
+
+    const $ = (id) => document.getElementById(id);
+    for (const code of CURRENCIES) $("currency").add(new Option(code));
+
+    function update() {
+      const value = $("value").value;
+      const currency = $("currency").value;
+      try {
+        $("words").textContent = amountInWords(value, { currency });
+        $("contract").textContent = contractAmount(value, { currency });
+        $("vat").textContent = amountWithVat(value, { currency, rate: 22 }).text;
+      } catch (error) {
+        if (!(error instanceof AmountError)) throw error;
+        $("words").textContent = error.message;
+        $("contract").textContent = $("vat").textContent = "";
+      }
+    }
+    for (const id of ["value", "currency"]) $(id).addEventListener("input", update);
+    update();
+  </script>
+</html>

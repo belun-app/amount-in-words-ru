@@ -1,0 +1,72 @@
+{
+  "name": "amount-in-words-ru",
+  "version": "0.1.0",
+  "description": "Сумма прописью: numbers and money amounts in Russian words (рубли, копейки, 25 currencies, all six cases, НДС) and back to digits. Zero dependencies, no rounding.",
+  "keywords": [
+    "сумма прописью",
+    "число прописью",
+    "прописью",
+    "рубли",
+    "копейки",
+    "ндс",
+    "amount-in-words",
+    "number-to-words",
+    "number-to-words-ru",
+    "currency-to-words",
+    "russian",
+    "rubles",
+    "ruble",
+    "invoice",
+    "zero-dependencies",
+    "typescript"
+  ],
+  "homepage": "https://belun.app/ru/convert/number-to-words-converter/",
+  "bugs": {
+    "url": "https://github.com/belun-app/amount-in-words-ru/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/belun-app/amount-in-words-ru.git"
+  },
+  "license": "MIT",
+  "author": "Dmitriy Semenkevich",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepare": "npm run build",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "biome check .",
+    "test": "vitest run",
+    "smoke": "node scripts/smoke.mjs",
+    "check:package": "publint --strict && attw --pack . --profile esm-only",
+    "prepublishOnly": "npm run lint && npm run typecheck && npm test && npm run build && npm run smoke && npm run check:package"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.5",
+    "@biomejs/biome": "1.9.4",
+    "@types/node": "^22.19.0",
+    "publint": "0.3.25",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
